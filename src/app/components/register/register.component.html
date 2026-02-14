@@ -1,0 +1,197 @@
+<div class="min-h-screen flex bg-white">
+    <!-- Left Side - Image -->
+    <div class="hidden lg:block relative w-0 flex-1 overflow-hidden">
+        <img class="absolute inset-0 h-full w-full object-cover" src="assets/images/gym-hero.png" alt="Gym Motivation">
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-secondary-900/80 via-secondary-900/40 to-transparent flex items-end justify-center pb-20 px-10">
+            <div class="text-white text-center">
+                <h3 class="text-4xl font-bold font-display mb-4">Start Your Journey</h3>
+                <p class="text-lg text-secondary-100 max-w-lg">Every step forward is a step closer to your goals. Let's
+                    make it happen together.</p>
+                <div class="mt-8 flex justify-center space-x-2">
+                    <div class="w-2 h-2 rounded-full bg-white/50"></div>
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                    <div class="w-2 h-2 rounded-full bg-white/50"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side - Form -->
+    <div class="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-white overflow-y-auto">
+        <div class="max-w-xl w-full space-y-8">
+            <div class="text-center">
+                <a routerLink="/"
+                    class="inline-flex items-center justify-center mb-6 hover:scale-105 transition-transform duration-300">
+                    <div class="bg-gradient-to-r from-primary-600 to-secondary-600 p-3 rounded-2xl shadow-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </a>
+                <h2 class="text-3xl font-display font-bold text-gray-900">
+                    Join <span class="gradient-text">FitZone</span>
+                </h2>
+                <p class="mt-2 text-sm text-gray-600">Start your fitness transformation today</p>
+            </div>
+
+            <form class="mt-8 space-y-6" (ngSubmit)="onSubmit()" #registerForm="ngForm">
+                <div *ngIf="errorMessage" class="rounded-md bg-red-50 p-4 animate-fade-in border-l-4 border-red-500">
+                    <div class="flex">
+                        <div class="flex-shrink-0">
+                            <svg class="h-5 w-5 text-red-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                                fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-red-800">{{errorMessage}}</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">First Name</label>
+                        <input type="text" name="firstName" [(ngModel)]="registerData.firstName" required
+                            class="input-primary bg-gray-50 border-gray-200 focus:bg-white" placeholder="John">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Last Name</label>
+                        <input type="text" name="lastName" [(ngModel)]="registerData.lastName" required
+                            class="input-primary bg-gray-50 border-gray-200 focus:bg-white" placeholder="Doe">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+                    <input type="email" name="email" [(ngModel)]="registerData.email" required
+                        class="input-primary bg-gray-50 border-gray-200 focus:bg-white" placeholder="john@example.com">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Phone Number</label>
+                    <input type="tel" name="phone" [(ngModel)]="registerData.phone"
+                        class="input-primary bg-gray-50 border-gray-200 focus:bg-white" placeholder="+1 (555) 000-0000">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Date of Birth</label>
+                        <input type="date" name="dateOfBirth" [(ngModel)]="registerData.dateOfBirth"
+                            class="input-primary bg-gray-50 border-gray-200 focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Gender</label>
+                        <select name="gender" [(ngModel)]="registerData.gender"
+                            class="input-primary bg-gray-50 border-gray-200 focus:bg-white">
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Desired Role</label>
+                    <select name="role" [(ngModel)]="registerData.role"
+                        class="input-primary bg-gray-50 border-gray-200 focus:bg-white">
+                        <option value="Member">Member</option>
+                        <option value="Trainer">Trainer</option>
+                        <option value="Staff">Staff</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <div *ngIf="registerData.role === 'Trainer'" class="animate-fade-in">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Profile Picture (Recommended for
+                        Trainers)</label>
+                    <div class="mt-1 flex items-center space-x-4">
+                        <div
+                            class="h-16 w-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border-2 border-gray-200">
+                            <img *ngIf="imagePreview" [src]="imagePreview" class="h-full w-full object-cover">
+                            <svg *ngIf="!imagePreview" class="h-full w-full text-gray-300" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M24 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <label
+                            class="cursor-pointer bg-white py-2 px-3 border border-gray-300 rounded-md shadow-sm text-sm leading-4 font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500">
+                            <span>Upload Image</span>
+                            <input type="file" class="hidden" (change)="onFileSelected($event)" accept="image/*">
+                        </label>
+                        <p class="text-xs text-gray-500">Square images work best.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Address</label>
+                    <input type="text" name="address" [(ngModel)]="registerData.address"
+                        class="input-primary bg-gray-50 border-gray-200 focus:bg-white"
+                        placeholder="123 Main St, City, State">
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                        <input type="password" name="password" [(ngModel)]="registerData.password" required
+                            class="input-primary bg-gray-50 border-gray-200 focus:bg-white" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Confirm Password</label>
+                        <input type="password" name="confirmPassword" [(ngModel)]="registerData.confirmPassword"
+                            required class="input-primary bg-gray-50 border-gray-200 focus:bg-white"
+                            placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="flex items-start">
+                    <div class="flex items-center h-5">
+                        <input id="terms" name="terms" type="checkbox" required
+                            class="h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded cursor-pointer">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="terms" class="font-medium text-gray-700">I agree to the <a routerLink="/terms"
+                                class="text-primary-600 hover:text-primary-500">Terms and Conditions</a> and <a
+                                routerLink="/privacy" class="text-primary-600 hover:text-primary-500">Privacy
+                                Policy</a></label>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" [disabled]="isLoading || !registerForm.form.valid"
+                        class="w-full flex justify-center py-4 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transform transition-all duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed">
+                        {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+                    </button>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="text-sm text-gray-600">
+                        Already have an account?
+                        <a routerLink="/login"
+                            class="font-medium text-primary-600 hover:text-primary-500 transition-colors">
+                            Sign in
+                        </a>
+                    </p>
+                </div>
+            </form>
+
+            <div class="mt-8 text-center">
+                <a routerLink="/"
+                    class="text-gray-400 hover:text-gray-600 text-sm font-medium transition-colors flex items-center justify-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Back to Homepage
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

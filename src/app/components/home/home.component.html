@@ -1,0 +1,189 @@
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+        <img src="/assets/images/gym-hero.png" alt="Gym Hero" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/40"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50"></div>
+    </div>
+
+    <!-- Animated Shapes -->
+    <div class="absolute inset-0 overflow-hidden z-0">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-primary-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-secondary-500/20 rounded-full blur-3xl animate-pulse-slow"
+            style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 container-custom px-4 md:px-8 text-center">
+        <h1 class="text-5xl md:text-7xl font-display font-black text-white mb-6 text-shadow-lg animate-fade-in">
+            Transform Your <span
+                class="bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 bg-clip-text text-transparent">Body
+                & Mind</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-200 mb-8 max-w-3xl mx-auto animate-slide-up">
+            Join the ultimate fitness community and achieve your goals with expert trainers, premium equipment, and
+            personalized programs.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.2s;">
+            <a routerLink="/register" class="btn-primary text-lg px-8 py-4">
+                Start Your Journey
+            </a>
+            <a routerLink="/plans"
+                class="btn-outline text-lg px-8 py-4 !border-white !text-white hover:!bg-white hover:!text-gray-900">
+                View Membership Plans
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 animate-slide-up" style="animation-delay: 0.4s;">
+            <div *ngFor="let stat of stats" class="text-center">
+                <div class="text-4xl md:text-5xl font-display font-bold text-white mb-2">{{stat.number}}</div>
+                <div class="text-gray-300 font-medium">{{stat.label}}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="section-padding bg-white">
+    <div class="container-custom">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">
+                Why Choose <span class="gradient-text">FitZone</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Experience the perfect blend of cutting-edge facilities, expert guidance, and community support.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div *ngFor="let feature of features" class="card p-8 text-center hover-lift group">
+                <div class="relative inline-block mb-6">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-2xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity">
+                    </div>
+                    <div class="relative bg-gradient-to-r from-primary-600 to-secondary-600 p-4 rounded-2xl">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                [attr.d]="feature.icon" />
+                        </svg>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-display font-bold mb-3 text-gray-900">{{feature.title}}</h3>
+                <p class="text-gray-600">{{feature.description}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Classes Section -->
+<section class="section-padding bg-gradient-to-br from-gray-50 to-gray-100">
+    <div class="container-custom">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">
+                Popular <span class="gradient-text">Classes</span>
+            </h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Discover our most loved group classes designed for all fitness levels.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div *ngFor="let class of classes" class="card overflow-hidden hover-lift group">
+                <div class="relative h-48 overflow-hidden">
+                    <img [src]="class.image" [alt]="class.name"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <div class="flex items-center gap-3 text-white text-sm mb-2">
+                            <span
+                                class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full">{{class.difficulty}}</span>
+                            <span class="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full">{{class.duration}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-2xl font-display font-bold mb-2 text-gray-900">{{class.name}}</h3>
+                    <p class="text-gray-600 mb-4">{{class.description}}</p>
+                    <a routerLink="/classes"
+                        class="inline-flex items-center text-primary-600 font-semibold hover:text-primary-700">
+                        Learn More
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a routerLink="/classes" class="btn-primary px-8 py-4">
+                View All Classes
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section-padding bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 text-white">
+    <div class="container-custom">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-display font-bold mb-4">
+                What Our Members Say
+            </h2>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto">
+                Real stories from real people who transformed their lives at FitZone.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div *ngFor="let testimonial of testimonials" class="card-glass p-8 text-center">
+                <img [src]="testimonial.image" [alt]="testimonial.name"
+                    class="w-20 h-20 rounded-full mx-auto mb-4 border-4 border-white/50">
+                <p class="text-white/90 mb-6 italic">"{{testimonial.text}}"</p>
+                <h4 class="font-bold text-white text-lg">{{testimonial.name}}</h4>
+                <p class="text-white/70">{{testimonial.role}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section-padding bg-white">
+    <div class="container-custom">
+        <div
+            class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 p-12 md:p-20 text-center">
+            <div
+                class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC4xIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-20">
+            </div>
+
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+                    Ready to Start Your Fitness Journey?
+                </h2>
+                <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                    Join thousands of members who have already transformed their lives. Get started today!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a routerLink="/register"
+                        class="btn-primary !bg-white !text-primary-600 hover:!bg-gray-100 px-8 py-4 text-lg">
+                        Join Now
+                    </a>
+                    <a routerLink="/contact"
+                        class="btn-outline !border-white !text-white hover:!bg-white hover:!text-primary-600 px-8 py-4 text-lg">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

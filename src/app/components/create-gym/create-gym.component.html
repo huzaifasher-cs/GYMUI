@@ -1,0 +1,139 @@
+<div class="pt-20 bg-gray-50 min-h-screen">
+    <div class="container-custom py-12">
+        <div class="max-w-3xl mx-auto">
+            <div class="card p-8">
+                <div class="flex items-center gap-4 mb-8">
+                    <div class="bg-primary-600 text-white p-3 rounded-2xl">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">Create New Gym</h1>
+                        <p class="text-gray-500">Register a new gym location in the FitZone network.</p>
+                    </div>
+                </div>
+
+                <form (ngSubmit)="onSubmit()" #gymF="ngForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Gym Name</label>
+                            <input type="text" name="name" [(ngModel)]="gymForm.name" required class="input-primary"
+                                placeholder="FitZone Elite">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Subscription Plan</label>
+                            <select name="plan" [(ngModel)]="gymForm.subscriptionPlan" class="input-primary">
+                                <option value="Basic">Basic</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Enterprise">Enterprise</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                        <textarea name="description" [(ngModel)]="gymForm.description" rows="3" class="input-primary"
+                            placeholder="Briefly describe the gym facility..."></textarea>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Contact Email</label>
+                            <input type="email" name="email" [(ngModel)]="gymForm.contactEmail" required
+                                class="input-primary" placeholder="contact@gym.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Contact Phone</label>
+                            <input type="tel" name="phone" [(ngModel)]="gymForm.contactPhone" required
+                                class="input-primary" placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Address</label>
+                        <input type="text" name="address" [(ngModel)]="gymForm.address" required class="input-primary"
+                            placeholder="123 Fitness Ave">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">City</label>
+                            <input type="text" name="city" [(ngModel)]="gymForm.city" required class="input-primary"
+                                placeholder="New York">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Country</label>
+                            <input type="text" name="country" [(ngModel)]="gymForm.country" required
+                                class="input-primary" placeholder="USA">
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-secondary-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            Geographical Location
+                        </h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Latitude</label>
+                                <input type="number" name="lat" [(ngModel)]="gymForm.latitude" step="0.000001"
+                                    class="input-primary" placeholder="40.7128">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Longitude</label>
+                                <input type="number" name="lng" [(ngModel)]="gymForm.longitude" step="0.000001"
+                                    class="input-primary" placeholder="-74.0060">
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-3 italic">These coordinates will be used to show the gym on
+                            the contact map.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Gym Images</label>
+                        <div class="flex items-center justify-center w-full">
+                            <label
+                                class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <svg class="w-8 h-8 mb-4 text-gray-500" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                    </svg>
+                                    <p class="mb-2 text-sm text-gray-500 font-semibold">Click to upload gym images</p>
+                                    <p class="text-xs text-gray-400">PNG, JPG or WEBP (MAX. 800x400px)</p>
+                                </div>
+                                <input type="file" class="hidden" (change)="onFileSelected($event)" multiple />
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 flex flex-col md:flex-row gap-4">
+                        <button type="button" routerLink="/dashboard"
+                            class="btn-outline flex-1 order-2 md:order-1">Discard</button>
+                        <button type="submit" [disabled]="isSubmitting || !gymF.form.valid"
+                            class="btn-primary flex-[2] order-1 md:order-2">
+                            <span *ngIf="!isSubmitting">Create Gym Location</span>
+                            <span *ngIf="isSubmitting" class="flex items-center justify-center">
+                                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                        stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor"
+                                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                    </path>
+                                </svg>
+                                Creating...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

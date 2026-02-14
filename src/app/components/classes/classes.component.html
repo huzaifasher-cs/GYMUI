@@ -1,0 +1,135 @@
+<div class="pt-20">
+    <!-- Hero Section -->
+    <section
+        class="section-padding bg-gradient-to-r from-primary-900 via-primary-800 to-primary-900 text-white overflow-hidden relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]">
+            </div>
+        </div>
+        <div class="container-custom text-center relative z-10">
+            <h1 class="text-5xl md:text-6xl font-display font-bold mb-6 animate-fade-in">Our Classes</h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto">
+                Discover the perfect workout for your goals. From high-intensity training to mind-body wellness.
+            </p>
+        </div>
+    </section>
+
+    <!-- Filter & Grid -->
+    <section class="section-padding bg-gray-50 min-h-screen">
+        <div class="container-custom">
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button *ngFor="let filter of filters" (click)="filterClasses(filter)"
+                    class="px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:scale-105"
+                    [ngClass]="activeFilter === filter ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white shadow-lg ring-2 ring-primary-300 ring-offset-2' : 'bg-white text-gray-600 hover:bg-gray-100 hover:shadow-md border border-gray-200'">
+                    {{filter}}
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div *ngIf="isLoading" class="flex justify-center items-center py-20">
+                <svg class="animate-spin h-10 w-10 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                </svg>
+                <span class="ml-3 text-lg font-medium text-gray-600">Loading classes...</span>
+            </div>
+
+            <!-- Empty State -->
+            <div *ngIf="!isLoading && filteredClasses.length === 0" class="text-center py-20">
+                <p class="text-xl text-gray-500">No classes found matching your criteria.</p>
+                <button (click)="filterClasses('All')" class="mt-4 btn-outline">Show All Classes</button>
+            </div>
+
+            <!-- Classes Grid -->
+            <div *ngIf="!isLoading && filteredClasses.length > 0" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div *ngFor="let class of filteredClasses"
+                    class="group bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="relative h-64 overflow-hidden">
+                        <img [src]="class.image" [alt]="class.name"
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+
+                        <div class="absolute top-4 right-4">
+                            <span
+                                class="px-3 py-1 bg-white/20 backdrop-blur-md text-white text-sm font-semibold rounded-full border border-white/30 capitalize">
+                                {{class.difficultyLevel}}
+                            </span>
+                        </div>
+
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <h3 class="text-2xl font-bold font-display mb-1 text-shadow">{{class.name}}</h3>
+                            <div class="flex items-center gap-4 text-sm text-gray-200">
+                                <span class="flex items-center bg-black/30 px-2 py-1 rounded backdrop-blur-sm">
+                                    <svg class="w-4 h-4 mr-1 text-primary-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    {{class.durationInMinutes}} min
+                                </span>
+                                <span class="flex items-center bg-black/30 px-2 py-1 rounded backdrop-blur-sm">
+                                    <svg class="w-4 h-4 mr-1 text-primary-400" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+                                    </svg>
+                                    {{class.calories}} kcal
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-6 line-clamp-2 h-12">{{class.description || 'Join us for an energetic
+                            session designed to boost your fitness levels.'}}</p>
+
+                        <div class="space-y-2 mb-6">
+                            <h4 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-2">Upcoming
+                                Sessions</h4>
+                            <div *ngFor="let time of class.scheduleList.slice(0, 3)"
+                                class="flex items-center text-sm text-gray-600 bg-gray-50 p-2 rounded border border-gray-100">
+                                <svg class="w-4 h-4 mr-2 text-primary-500" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                                {{time}}
+                            </div>
+                            <div *ngIf="!class.scheduleList || class.scheduleList.length === 0"
+                                class="text-sm text-gray-400 italic">
+                                No upcoming sessions scheduled.
+                            </div>
+                        </div>
+
+                        <button (click)="bookClass(class)"
+                            class="w-full py-3 bg-white text-primary-600 font-bold rounded-lg border-2 border-primary-600 hover:bg-primary-600 hover:text-white transition-all duration-300 shadow-sm hover:shadow-md flex justify-center items-center group-hover:bg-gradient-to-r group-hover:from-primary-600 group-hover:to-secondary-600 group-hover:border-transparent group-hover:text-white">
+                            <span>Book Now</span>
+                            <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform"
+                                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-padding bg-gradient-to-r from-primary-600 to-secondary-600 text-white text-center">
+        <div class="container-custom">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Not sure where to start?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Get a free consultation with one of our expert trainers to find
+                the best program for you.</p>
+            <a routerLink="/contact" class="btn-primary bg-white text-primary-600 hover:bg-gray-100">Contact Us</a>
+        </div>
+    </section>
+</div>

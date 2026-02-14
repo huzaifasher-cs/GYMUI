@@ -1,0 +1,94 @@
+<div class="pt-20">
+    <!-- Hero -->
+    <section class="section-padding bg-gray-900 text-white text-center">
+        <div class="container-custom">
+            <h1 class="text-5xl font-bold mb-6">Membership Plans</h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">Choose the plan that fits your lifestyle. No hidden fees,
+                cancel anytime.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="section-padding bg-gray-50 min-h-screen">
+        <div class="container-custom">
+
+            <!-- Loading State -->
+            <div *ngIf="isLoading" class="flex justify-center items-center py-20">
+                <svg class="animate-spin h-10 w-10 text-primary-600" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                    </path>
+                </svg>
+                <span class="ml-3 text-lg font-medium text-gray-600">Loading plans...</span>
+            </div>
+
+            <div *ngIf="!isLoading" class="grid md:grid-cols-3 gap-8">
+                <div *ngFor="let plan of plans" [class.transform-scale-105]="plan.recommended"
+                    class="group card p-8 flex flex-col relative overflow-hidden transition-all duration-300 hover:shadow-2xl bg-white rounded-2xl"
+                    [ngClass]="{'border-2 border-primary-500 ring-4 ring-primary-100 transform scale-105 z-10': plan.recommended, 'border border-gray-100': !plan.recommended}">
+
+                    <div *ngIf="plan.recommended"
+                        class="absolute top-0 right-0 bg-gradient-to-r from-primary-500 to-secondary-500 text-white text-xs font-bold px-4 py-1 rounded-bl-lg uppercase tracking-wider shadow-md">
+                        Most Popular
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-2 text-gray-800">{{plan.name}}</h3>
+                    <p *ngIf="plan.description" class="text-sm text-gray-500 mb-4">{{plan.description}}</p>
+
+                    <div class="flex items-baseline mb-6">
+                        <span class="text-4xl font-extrabold text-gray-900 tracking-tight">{{plan.price}}</span>
+                        <span class="text-gray-500 ml-1 font-medium">{{plan.duration}}</span>
+                    </div>
+
+                    <div class="w-full border-t border-gray-100 my-4"></div>
+
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li *ngFor="let feature of plan.features" class="flex items-start">
+                            <div
+                                class="flex-shrink-0 w-6 h-6 rounded-full bg-green-100 flex items-center justify-center mr-3 mt-0.5">
+                                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <span class="text-gray-600 font-medium">{{feature}}</span>
+                        </li>
+                    </ul>
+
+                    <a routerLink="/payment" [queryParams]="{planId: plan.id, planName: plan.name, price: plan.price}"
+                        [ngClass]="plan.recommended ? 'bg-gradient-to-r from-primary-600 to-secondary-600 text-white hover:shadow-lg hover:from-primary-700 hover:to-secondary-700' : 'bg-white text-primary-600 border-2 border-primary-100 hover:border-primary-600 hover:bg-primary-50'"
+                        class="w-full text-center py-4 rounded-xl font-bold transition-all duration-300 transform group-hover:-translate-y-1 block shadow-sm">
+                        Choose {{plan.name}}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-padding bg-white">
+        <div class="container-custom">
+            <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-lg font-semibold mb-2">Can I cancel my membership anytime?</h3>
+                    <p class="text-gray-600">Yes, we offer flexible month-to-month contracts. You can cancel with 30
+                        days notice.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-lg font-semibold mb-2">Is there a joining fee?</h3>
+                    <p class="text-gray-600">We occasionally run promotions with $0 joining fee. Standard joining fee is
+                        $49 covering admin and initial assessment.</p>
+                </div>
+                <div class="border-b border-gray-200 pb-4">
+                    <h3 class="text-lg font-semibold mb-2">Can I freeze my membership?</h3>
+                    <p class="text-gray-600">Yes, you can freeze your membership for up to 3 months per year for medical
+                        or travel reasons.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

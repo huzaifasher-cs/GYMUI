@@ -1,0 +1,163 @@
+<header class="fixed w-full top-0 z-50 transition-all duration-300"
+    [ngClass]="isScrolled ? 'bg-white/95 backdrop-blur-lg shadow-lg' : 'bg-transparent'">
+    <nav class="container-custom px-4 md:px-8">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo -->
+            <a routerLink="/" class="flex items-center space-x-3 group">
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary-600 to-secondary-600 rounded-lg blur-sm opacity-75 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div class="relative bg-gradient-to-r from-primary-600 to-secondary-600 p-2 rounded-lg">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
+                <span class="text-2xl font-display font-bold">
+                    <span [ngClass]="isScrolled ? 'gradient-text' : 'text-white text-shadow'">FitZone</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+                    class="nav-link font-semibold transition-colors duration-300"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:text-primary-600' : 'text-white hover:text-primary-300'">
+                    Home
+                </a>
+                <a routerLink="/about" routerLinkActive="active"
+                    class="nav-link font-semibold transition-colors duration-300"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:text-primary-600' : 'text-white hover:text-primary-300'">
+                    About
+                </a>
+                <a routerLink="/classes" routerLinkActive="active"
+                    class="nav-link font-semibold transition-colors duration-300"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:text-primary-600' : 'text-white hover:text-primary-300'">
+                    Classes
+                </a>
+                <a routerLink="/plans" routerLinkActive="active"
+                    class="nav-link font-semibold transition-colors duration-300"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:text-primary-600' : 'text-white hover:text-primary-300'">
+                    Membership
+                </a>
+                <a routerLink="/trainers" routerLinkActive="active"
+                    class="nav-link font-semibold transition-colors duration-300"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:text-primary-600' : 'text-white hover:text-primary-300'">
+                    Trainers
+                </a>
+                <a routerLink="/contact" routerLinkActive="active"
+                    class="nav-link font-semibold transition-colors duration-300"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:text-primary-600' : 'text-white hover:text-primary-300'">
+                    Contact
+                </a>
+
+                <!-- Special Links Based on Role -->
+                <ng-container *ngIf="isAdmin || isManager">
+                    <a routerLink="/create-gym" routerLinkActive="active"
+                        class="nav-link font-bold text-secondary-600 hover:text-secondary-700 transition-colors"
+                        [ngClass]="isScrolled ? '' : 'text-white shadow-sm'">
+                        Create Gym
+                    </a>
+                </ng-container>
+
+                <ng-container *ngIf="isStaff">
+                    <div class="h-6 w-[1px] bg-gray-300 mx-2 hidden lg:block"></div>
+                    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link font-bold"
+                        [ngClass]="isScrolled ? 'text-primary-600' : 'text-white'">
+                        Admin Panel
+                    </a>
+                </ng-container>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                <ng-container *ngIf="!isAuthenticated; else loggedIn">
+                    <a routerLink="/login" class="btn-outline text-sm">
+                        Login
+                    </a>
+                    <a routerLink="/register" class="btn-primary text-sm">
+                        Get Started
+                    </a>
+                </ng-container>
+                <ng-template #loggedIn>
+                    <a routerLink="/dashboard" class="btn-outline text-sm">
+                        Dashboard
+                    </a>
+                    <button (click)="logout()" class="btn-secondary text-sm">
+                        Logout
+                    </button>
+                </ng-template>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button (click)="toggleMobileMenu()" class="md:hidden p-2 rounded-lg transition-colors"
+                [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path *ngIf="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 12h16M4 18h16" />
+                    <path *ngIf="isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div *ngIf="isMobileMenuOpen" class="md:hidden py-4 animate-slide-down">
+            <div class="flex flex-col space-y-4">
+                <a routerLink="/" (click)="toggleMobileMenu()"
+                    class="px-4 py-2 font-semibold rounded-lg transition-colors"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                    Home
+                </a>
+                <a routerLink="/about" (click)="toggleMobileMenu()"
+                    class="px-4 py-2 font-semibold rounded-lg transition-colors"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                    About
+                </a>
+                <a routerLink="/classes" (click)="toggleMobileMenu()"
+                    class="px-4 py-2 font-semibold rounded-lg transition-colors"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                    Classes
+                </a>
+                <a routerLink="/plans" (click)="toggleMobileMenu()"
+                    class="px-4 py-2 font-semibold rounded-lg transition-colors"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                    Membership
+                </a>
+                <a routerLink="/trainers" (click)="toggleMobileMenu()"
+                    class="px-4 py-2 font-semibold rounded-lg transition-colors"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                    Trainers
+                </a>
+                <a routerLink="/contact" (click)="toggleMobileMenu()"
+                    class="px-4 py-2 font-semibold rounded-lg transition-colors"
+                    [ngClass]="isScrolled ? 'text-gray-700 hover:bg-gray-100' : 'text-white hover:bg-white/10'">
+                    Contact
+                </a>
+                <div class="border-t pt-4" [ngClass]="isScrolled ? 'border-gray-200' : 'border-white/20'">
+                    <ng-container *ngIf="!isAuthenticated; else mobileLoggedIn">
+                        <a routerLink="/login" (click)="toggleMobileMenu()"
+                            class="block w-full btn-outline text-center mb-2">
+                            Login
+                        </a>
+                        <a routerLink="/register" (click)="toggleMobileMenu()"
+                            class="block w-full btn-primary text-center">
+                            Get Started
+                        </a>
+                    </ng-container>
+                    <ng-template #mobileLoggedIn>
+                        <a routerLink="/dashboard" (click)="toggleMobileMenu()"
+                            class="block w-full btn-outline text-center mb-2">
+                            Dashboard
+                        </a>
+                        <button (click)="logout()" class="block w-full btn-secondary text-center">
+                            Logout
+                        </button>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

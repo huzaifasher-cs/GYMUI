@@ -1,0 +1,125 @@
+<div class="pt-24 pb-12 bg-gray-50 min-h-screen">
+    <div class="container-custom">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
+
+                <!-- Order Summary (Left) -->
+                <div class="md:w-1/3 bg-gray-900 text-white p-8">
+                    <h2 class="text-2xl font-bold mb-6">Order Summary</h2>
+                    <div class="border-b border-gray-700 pb-6 mb-6">
+                        <div class="flex justify-between mb-4">
+                            <span class="text-gray-400">Plan</span>
+                            <span class="font-bold">{{planName}}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Duration</span>
+                            <span class="font-bold">Monthly</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xl font-bold">Total</span>
+                        <span class="text-3xl font-black text-primary-400">{{price}}</span>
+                    </div>
+
+                    <div class="mt-12">
+                        <div class="flex items-center mb-4 text-sm text-gray-400">
+                            <svg class="w-5 h-5 mr-3 text-green-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Secure encrypted payment
+                        </div>
+                        <div class="flex items-center text-sm text-gray-400">
+                            <svg class="w-5 h-5 mr-3 text-green-500" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                            Instant access after payment
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Details (Right) -->
+                <div class="md:w-2/3 p-8">
+                    <div *ngIf="!paymentSuccess">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-8">Payment Details</h1>
+
+                        <form (ngSubmit)="processPayment()" #paymentForm="ngForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Card Holder Name</label>
+                                <input type="text" name="cardHolder" [(ngModel)]="cardHolder" required
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none"
+                                    placeholder="John Doe">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Card Number</label>
+                                <div class="relative">
+                                    <input type="text" name="cardNumber" [(ngModel)]="cardNumber" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none"
+                                        placeholder="0000 0000 0000 0000">
+                                    <div class="absolute right-4 top-1/2 -translate-y-1/2 flex gap-2">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg"
+                                            alt="Visa" class="h-4">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                                            alt="Mastercard" class="h-4">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Expiry Date</label>
+                                    <input type="text" name="expiryDate" [(ngModel)]="expiryDate" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none"
+                                        placeholder="MM/YY">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">CVV</label>
+                                    <input type="password" name="cvv" [(ngModel)]="cvv" required
+                                        class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none"
+                                        placeholder="***">
+                                </div>
+                            </div>
+
+                            <button type="submit" [disabled]="!paymentForm.form.valid || isProcessing"
+                                class="w-full bg-primary-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-primary-700 transition-all shadow-lg hover:shadow-xl disabled:bg-gray-400 disabled:cursor-not-allowed flex justify-center items-center">
+                                <span *ngIf="!isProcessing">Pay Now {{price}}</span>
+                                <span *ngIf="isProcessing" class="flex items-center">
+                                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" fill="none"
+                                        viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                            stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor"
+                                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                        </path>
+                                    </svg>
+                                    Processing...
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Success State -->
+                    <div *ngIf="paymentSuccess" class="py-12 text-center animate-fade-in">
+                        <div
+                            class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Payment Successful!</h2>
+                        <p class="text-gray-600 mb-8">Welcome to {{planName}}! Your membership is now active. You are
+                            being redirected to your dashboard.</p>
+                        <button (click)="router.navigate(['/dashboard'])" class="btn-primary">Go to Dashboard
+                            Now</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
